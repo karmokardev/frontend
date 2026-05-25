@@ -18,6 +18,7 @@ function MovieCard({ movie }) {
           src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
           alt={movie.title}
         />
+
         <div className="movie-overlay">
           <button
             className={`favorite-btn ${favorite ? "active" : ""}`}
@@ -26,10 +27,16 @@ function MovieCard({ movie }) {
             ♥
           </button>
         </div>
+
+        <div className="movie-rating">⭐ {movie.vote_average?.toFixed(1)}</div>
       </div>
+
       <div className="movie-info">
         <h3>{movie.title}</h3>
+
         <p>{movie.release_date?.split("-")[0]}</p>
+
+        <span className="movie-tag">Movie</span>
       </div>
     </div>
   );
